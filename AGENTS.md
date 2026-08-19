@@ -58,3 +58,14 @@
 - 这是一个开源客户端项目，前端后端等所有数据传输层都在用户本地客户端上，Electron Renderer、preload、Main 和内部 IPC 属于用户本机可信边界，不在层级间重复堆叠参数校验，只在用户输入层进行校验，进入软件传输之后，任何层级间不用校验。
 - 这是一个开源客户端项目，前端后端等所有数据传输层都在用户本地客户端上，客户不会自己攻击自己，不会恶意使用程序，所以不需要加过多安全性兜底。
 - 严格遵守用户命令。额外想法只在 Plan 阶段提出；进入 Build 阶段后仅执行确认方案，如需增加范围必须先向用户确认。
+
+## Cursor Cloud specific instructions
+- 依赖已由启动更新脚本装好（`npm ci --prefix client` + `npm install --prefix analytics/{worker,dashboard}`）；无需再手动安装。标准 lint/test/build/run 命令见 `client/开发说明.md` 与本文件“聚焦验证”“Analytics”小节，不在此重复。
+- 主产品是 `client/` Electron 桌面应用。云端是无头 Linux，`DISPLAY=:1` 可用于 computerUse 图形测试：在 `client/` 下用 `DISPLAY=:1 npm run dev`（Vite 起在 `127.0.0.1:5173` 后再拉起 Electron 窗口）。
+- 启动时出现的 `dbus/bus.cc ... Failed to connect to the bus` 是无头环境噪音，可忽略。
+- `[agent] warmup failed 智能体常用命令目录不存在：.../vendor/agent-tools/linux-x64/bin` 属预期：agent-tools 只随 win32/darwin 打包，Linux 上 Pi Agent 相关功能无法运行，不是环境损坏。
+- `npm run smoke:electron-native` 需要显示器：用 `xvfb-run -a npm run smoke:electron-native` 或 `DISPLAY=:1 ...` 运行；判定成功看输出 `better-sqlite3 loaded and queried successfully` 且退出码 0，末尾的 `XIO: fatal IO error` 是退出清理噪音。
+- 运行期数据写在 Electron userData：配置 `~/.config/yibiao-client/user_config.json`，工作区库 `~/.config/yibiao-client/workspace/yibiao.sqlite`（可用 `sqlite3` 只读校验持久化；CLI 里中文可能显示为乱码但存储值正常）。
+- 应用启动会联网拉取远程公告等在线服务（来自 analytics worker），首屏可能弹“公告”弹窗，点“知道了”关闭即可。
+- AI/Agent 类功能需在应用内配置模型 API Key 才能跑；无 Key 时可用纯本地流程做冒烟验证（例如 `模版设置 → 新建模板` 保存后在 `我的模板` 复现，会写入 `export_templates` 表）。
+- Linux 无打包目标（`dist:win`/`dist:mac` 只面向 Windows/macOS）；云端只做开发运行与验证，不做发行打包。

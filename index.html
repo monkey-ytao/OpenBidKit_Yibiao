@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>易标 1–7 缺口验收报告（脱敏公开稿）</title>
+  <style>
+    :root { color-scheme: light; }
+    body { margin: 0; background: #f3f4f6; color: #111827; font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    main { max-width: 980px; margin: 0 auto; padding: 28px 18px 72px; }
+    h1, h2 { line-height: 1.35; }
+    .meta { color: #4b5563; }
+    .note, .warn { padding: 12px 14px; border-radius: 10px; margin: 16px 0; }
+    .note { background: #ecfdf5; border: 1px solid #6ee7b7; }
+    .warn { background: #fff7ed; border: 1px solid #fdba74; }
+    table { border-collapse: collapse; width: 100%; background: #fff; }
+    th, td { border: 1px solid #e5e7eb; padding: 8px 10px; text-align: left; vertical-align: top; }
+    th { background: #111827; color: #fff; }
+    .pass { color: #047857; font-weight: 700; }
+    figure { margin: 18px 0 28px; }
+    img { width: 100%; height: auto; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; }
+    figcaption { font-size: 14px; color: #4b5563; margin-top: 8px; }
+    code { background: #e5e7eb; padding: 1px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>易标 1–7 缺口验收报告（脱敏公开稿）</h1>
+  <p class="meta">2026-08-20 · 功能分支公开验证 · 不含密钥、账号、单位名、人员名和标书原文</p>
+
+  <div class="note">
+    这是可外发的脱敏稿。已去掉 API Key、签名 URL、本机路径、采购人、项目编号、预算、投标单位、人员姓名和标书摘录。
+    验收时文本和生图都走火山方舟订阅套餐接口 <code>/api/plan/v3</code>，没有走后付费 <code>/api/v3</code>。
+  </div>
+
+  <h2>结论</h2>
+  <table>
+    <tr><th>项</th><th>结果</th><th>说明</th></tr>
+    <tr><td>只用订阅套餐 API</td><td class="pass">通过</td><td>设置、文本测试、生图测试、正文、配图、暗标、模板/应答表均打套餐地址</td></tr>
+    <tr><td>后付费接口</td><td class="pass">未使用</td><td>本机配置没有后付费地址</td></tr>
+    <tr><td>可保存套餐 Base URL</td><td class="pass">通过</td><td>火山方舟地址可编辑并持久化</td></tr>
+    <tr><td>A 导出</td><td class="pass">通过</td><td>暗标版、TOC、中文引号、查重/废标 Excel、Word 含书签和 3 张图</td></tr>
+    <tr><td>B 暗标三轮</td><td class="pass">通过</td><td>发现 8 个风险；分享稿不展示具体命中原文</td></tr>
+    <tr><td>C 目录导入</td><td class="pass">通过</td><td>最多六级；预览含三种叶子模式；简报不进默认关键项</td></tr>
+    <tr><td>D 模板 / 应答表 / 正文配图</td><td class="pass">通过</td><td>4 个 AI 小节真实成文并配图</td></tr>
+    <tr><td>E1 导入后下一步</td><td class="pass">通过</td><td>Toast + 下一步可点</td></tr>
+    <tr><td>E2 / E3</td><td class="pass">能力保留</td><td>本轮检查成功；失败态路径仍在，分享稿不附失败原文</td></tr>
+    <tr><td>F 知识库检索</td><td class="pass">通过</td><td>可命中条目和知识块；Prompt 仍只注入用户勾选文档</td></tr>
+  </table>
+
+  <h2>公开可说的配置</h2>
+  <table>
+    <tr><th>项</th><th>公开值</th></tr>
+    <tr><td>文本 / 生图服务商</td><td>火山方舟</td></tr>
+    <tr><td>接口类型</td><td>订阅套餐 <code>/api/plan/v3</code>（不是后付费 <code>/api/v3</code>）</td></tr>
+    <tr><td>文本模型</td><td>官方套餐文本模型</td></tr>
+    <tr><td>生图模型</td><td>官方套餐生图模型 · 2K 方图 · 普通请求</td></tr>
+    <tr><td>API Key</td><td>仅本机设置页掩码保存，未入库、未出现在本页</td></tr>
+    <tr><td>样例项目</td><td>公开采购类「分布式数据库」场景（采购人、编号、金额、投标单位已隐去）</td></tr>
+  </table>
+
+  <h2>界面证据（已脱敏）</h2>
+  <figure><img src="images/settings-text.jpg" alt="设置 · 文本模型" /><figcaption><strong>设置 · 文本模型</strong> — 服务商为火山方舟，Base URL 为订阅套餐地址，API Key 已隐藏。</figcaption></figure><figure><img src="images/settings-image.jpg" alt="设置 · 生图模型" /><figcaption><strong>设置 · 生图模型</strong> — 生图同样走订阅套餐地址，测试后状态为可用。</figcaption></figure><figure><img src="images/export-preset.jpg" alt="A · 暗标版预设" /><figcaption><strong>A · 暗标版预设</strong> — 模板设置可选「暗标版」，并带出目录、中文引号等配套项。</figcaption></figure><figure><img src="images/outline-import.jpg" alt="C · 目录导入预览" /><figcaption><strong>C · 目录导入预览</strong> — Word / Markdown 导入预览可见 AI生成、点对点应答表、模板填写。</figcaption></figure><figure><img src="images/e1-next.jpg" alt="E1 · 导入后可下一步" /><figcaption><strong>E1 · 导入后可下一步</strong> — Toast 提示快照已按字数控制重写，下一步按钮可用。</figcaption></figure><figure><img src="images/knowledge-search.jpg" alt="F · 知识库全局检索" /><figcaption><strong>F · 知识库全局检索</strong> — 搜索可命中条目和正文块。截图已去掉示例库文件名。</figcaption></figure><figure><img src="images/content-buttons.jpg" alt="D · 模板填写 / 应答表" /><figcaption><strong>D · 模板填写 / 应答表</strong> — 正文页提供「填充全部模板」「生成全部应答表」。</figcaption></figure><figure><img src="images/chapter-architecture.jpg" alt="D · 正文配图" /><figcaption><strong>D · 正文配图</strong> — AI 小节已成文并插入订阅套餐生成的架构图。项目表述和内部标记已遮盖。</figcaption></figure><figure><img src="images/ptp-table.jpg" alt="D · 点对点应答表" /><figcaption><strong>D · 点对点应答表</strong> — 表头为条款 / 招标要求 / 响应章节 / 响应结论 / 页码。</figcaption></figure><figure><img src="images/identity-summary.jpg" alt="B · 暗标检查" /><figcaption><strong>B · 暗标检查</strong> — 四项检查均已完成，暗标发现 8 个风险。单位名、人员名和原文摘录已从分享稿去掉。</figcaption></figure><figure><img src="images/word-mermaid.jpg" alt="Word 内嵌流程图" /><figcaption><strong>Word 内嵌流程图</strong> — 导出 Word 含本地渲染的 Mermaid 图。</figcaption></figure>
+
+  <h2>未放入本公开稿的内容</h2>
+  <div class="warn">
+    API Key 与签名下载地址、本机用户目录、投标单位/人员/地址、招标编号与预算、AI 正文摘录、未遮盖的暗标原文、原始 Word / Excel。需要完整内部底稿时请走内部渠道，不要转发未脱敏 PDF。
+  </div>
+</main>
+</body>
+</html>
